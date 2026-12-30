@@ -1,0 +1,8 @@
+goos: linux
+goarch: amd64
+pkg: github.com/NehaSama4833/podruntime/test/integration
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
+BenchmarkStart/plain-process-4         	     500	   1450456 ns/op	         1.425 p50-ms	         2.012 p99-ms
+BenchmarkStart/pod-without-netns-4     	     500	   7791155 ns/op	         7.616 p50-ms	        12.19 p99-ms
+BenchmarkStart/pod-4                   	     500	   8053708 ns/op	         7.966 p50-ms	         9.863 p99-ms
+PASS

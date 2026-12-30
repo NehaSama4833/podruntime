@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: github.com/NehaSama4833/podruntime/test/integration
+cpu: QEMU Virtual CPU version 2.5+
+BenchmarkStart/plain-process-4         	     100	  24218102 ns/op	        22.97 p50-ms	       113.4 p99-ms
+BenchmarkStart/pod-without-netns-4     	     100	 136307414 ns/op	       131.2 p50-ms	       560.9 p99-ms
+BenchmarkStart/pod-4                   	     100	 134236258 ns/op	       131.0 p50-ms	       167.8 p99-ms
+BenchmarkStart/pod-with-limits-4       	     100	 169167434 ns/op	       166.1 p50-ms	       249.1 p99-ms
+PASS

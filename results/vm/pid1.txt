@@ -1,0 +1,3 @@
+memory.current with PID 1 and an idle probe: 2596864
+/proc/self/exe __init : RssAnon: 760 kB Threads: 6 
+/bin/probe sleep 3 : RssAnon: 684 kB Threads: 5 

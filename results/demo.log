@@ -1,0 +1,43 @@
+booting vmlinuz-6.8.0-163-generic, 4 CPUs, 3072 MB, accel=tcg,thread=multi
+== serve a model: 256 MB, 1 CPU, 128 tasks, no network
+modelserver: 64 MB of weights, 1 threads, listening on /run/pod/model.sock
+{"argmax":846,"infer_ms":483.568,"value":0.0000013953777}
+{"concurrency":4,"seconds":5.4913582,"requests":12,"errors":0,"rps":2.185251728798169,"p50_ms":1602.541,"p90_ms":1649.773,"p99_ms":1653.765,"max_ms":1663.404,"server":{"cpus_visible":4,"gomaxprocs":1,"load_ms":1474,"ok":true,"threads":1,"weight_bytes":67108864}}
+{
+  "id": "demo",
+  "exit_code": 0,
+  "oom_killed": false,
+  "setup_ms": 250.574,
+  "wall_ms": 8491.979,
+  "limits": {
+    "memory": {
+      "limit": 268435456
+    },
+    "cpu": {
+      "quota": 100000,
+      "period": 100000
+    },
+    "pids": {
+      "limit": 128
+    }
+  },
+  "usage": {
+    "memory_peak_bytes": 70737920,
+    "oom_kills": 0,
+    "cpu_usage_usec": 8306136,
+    "cpu_nr_periods": 85,
+    "cpu_nr_throttled": 77,
+    "cpu_throttled_usec": 409450,
+    "pids_limit_hits": 0
+  }
+}
+== what a process in the pod can see
+{"hostname":"model-pod","pid":7,"ppid":1,"uid":0,"gid":0,"cwd":"/","status":{"CapAmb":"0000000000000000","CapBnd":"0000000000000000","CapEff":"0000000000000000","CapInh":"0000000000000000","CapPrm":"0000000000000000","NoNewPrivs":"1"},"processes":[1,7],"interfaces":["lo:up"],"fds":{"0":"/dev/console (deleted)","1":"/dev/console (deleted)","2":"/dev/console (deleted)","4":"anon_inode:[eventpoll]","5":"anon_inode:[eventfd]"},"cgroup":"0::/","env":["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","GOMAXPROCS=1","OMP_NUM_THREADS=1","OPENBLAS_NUM_THREADS=1","MKL_NUM_THREADS=1"]}
+
+== the same model with a 32 MB limit
+podruntime: pod ffecfe69aec7 was OOM-killed at its 33554432 byte limit
+exit code 137
+  "oom_killed": true,
+    "memory_peak_bytes": 33554432,
+=== GUEST EXIT 0
+[   16.554217] reboot: Power down

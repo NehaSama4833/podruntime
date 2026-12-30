@@ -1,0 +1,61 @@
+kernel: 6.8.0-163-generic
+cgroup2 controllers: cpuset cpu io memory hugetlb pids rdma misc
+=== RUN   TestNamespaces
+--- PASS: TestNamespaces (1.08s)
+=== RUN   TestNoCapabilitiesByDefault
+--- PASS: TestNoCapabilitiesByDefault (0.74s)
+=== RUN   TestKeptCapability
+--- PASS: TestKeptCapability (0.46s)
+=== RUN   TestNonRootUser
+--- PASS: TestNonRootUser (0.61s)
+=== RUN   TestInheritedDescriptorsAreClosed
+--- PASS: TestInheritedDescriptorsAreClosed (0.61s)
+=== RUN   TestHostFilesAreInvisible
+--- PASS: TestHostFilesAreInvisible (0.48s)
+=== RUN   TestChrootEscape
+    pod_test.go:252: rootMode=chroot-unsafe: content(9): host-only
+    pod_test.go:252: rootMode=pivot: error: open /tmp/TestChrootEscape3991337244/001/canary: no such file or directory
+--- PASS: TestChrootEscape (0.88s)
+=== RUN   TestEscapeNeedsTheCapability
+--- PASS: TestEscapeNeedsTheCapability (0.50s)
+=== RUN   TestProcIsProtected
+--- PASS: TestProcIsProtected (1.76s)
+=== RUN   TestProcOfPID1IsClosed
+--- PASS: TestProcOfPID1IsClosed (1.02s)
+=== RUN   TestReadonlyRootfs
+--- PASS: TestReadonlyRootfs (0.98s)
+=== RUN   TestBindMounts
+--- PASS: TestBindMounts (0.69s)
+=== RUN   TestSymlinkDestinationRefused
+--- PASS: TestSymlinkDestinationRefused (0.29s)
+=== RUN   TestExitCodes
+--- PASS: TestExitCodes (0.82s)
+=== RUN   TestSIGTERMReachesTheWorkload
+--- PASS: TestSIGTERMReachesTheWorkload (0.41s)
+=== RUN   TestGracePeriodEndsInSIGKILL
+--- PASS: TestGracePeriodEndsInSIGKILL (1.39s)
+=== RUN   TestKillingTheRuntimeKillsThePod
+--- PASS: TestKillingTheRuntimeKillsThePod (0.55s)
+=== RUN   TestModelServerPod
+    pod_test.go:444: reply: {"argmax":58,"infer_ms":2.273,"value":0.22276741}
+--- PASS: TestModelServerPod (0.87s)
+=== RUN   TestThreadHints
+--- PASS: TestThreadHints (0.76s)
+=== RUN   TestCgroupNamespaceHidesTheHostPath
+--- PASS: TestCgroupNamespaceHidesTheHostPath (0.83s)
+=== RUN   TestMemoryLimitKillsThePod
+    pod_test.go:507: limit 67108864, memory.peak 67108864 (+0 bytes)
+--- PASS: TestMemoryLimitKillsThePod (0.79s)
+=== RUN   TestMemoryWithinTheLimit
+--- PASS: TestMemoryWithinTheLimit (0.61s)
+=== RUN   TestCPULimitThrottles
+    pod_test.go:536: 2 busy threads, limit 0.5 CPU: used 0.51 CPUs, throttled in 33 of 34 periods
+--- PASS: TestCPULimitThrottles (3.64s)
+=== RUN   TestPidsLimit
+    pod_test.go:547: limit 64 tasks: started=19 error=true, limit hit 9 times
+--- PASS: TestPidsLimit (0.58s)
+=== RUN   TestCgroupIsRemoved
+--- PASS: TestCgroupIsRemoved (0.49s)
+=== RUN   TestSmallestAllowedLimitsStart
+--- PASS: TestSmallestAllowedLimitsStart (2.10s)
+PASS

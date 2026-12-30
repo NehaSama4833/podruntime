@@ -1,0 +1,10 @@
+CAUGHT      inherited descriptors are not closed: TestInheritedDescriptorsAreClosed fails
+    pod_test.go:225: fd 5 leaked: /tmp/TestInheritedDescriptorsAreClosed1417756152/002/secret
+    pod_test.go:230: unexpected fd 5 -> /tmp/TestInheritedDescriptorsAreClosed1417756152/002/secret
+    pod_test.go:225: fd 6 leaked: /tmp/TestInheritedDescriptorsAreClosed1417756152/002/secret
+    pod_test.go:230: unexpected fd 6 -> /tmp/TestInheritedDescriptorsAreClosed1417756152/002/secret
+CAUGHT      /proc is left writable: TestProcIsProtected fails
+    pod_test.go:273: stdout "ok
+    pod_test.go:273: stdout "ok
+    pod_test.go:270: skipping /proc/sysrq-trigger: stat /proc/sysrq-trigger: no such file or directory
+NOT CAUGHT  PID 1 stays dumpable: TestProcOfPID1IsClosed still passes
